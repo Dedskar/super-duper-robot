@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container{
+            width: 1100px;
+            margin: 600px;
+            margin-left: 25%;
+            background-color: rgb(255, 255, 255);
+            border: 2px solid black;
+            border-radius: 10px;
+            display: grid;
+            margin-top: 100px;
+        }
+        .big-card{
+            display: flex;
+            gap: 20px;
+            margin-left: 50px;
+            margin-top: 20px;
+        }
+        #form{
+            margin-left: 400px;
+            margin-top: -20px;
+        }
+        #piyoda, #velo, #mashina, #samolyot{
+            width: 150px;
+            height: 200px;
+            border: 2px solid black;
+            background-color: rgb(255, 255, 255);
+            text-align: center;
+            align-items: center;
+            border-radius: 10px;
+            padding: 30px;
+        }
+        #btn{
+            margin-left: 30px;
+            width: 150px;
+            height: 30px;
+            background-color: rgb(18, 18, 255);
+            color: white;
+            border: 2px solid black;
+            border-radius: 5px;
+            font-size: 1.9vh;
+        }
+        #masofa{
+            margin-left: 30px;
+            width: 150px;
+            height: 25px;
+            border: 1px solid black;
+            border-radius: 5px;
+        }
+        #hisobla:hover{
+            background-color: rgb(0, 0, 255);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="text-align: center;">Kim birinchi bo-rish-go!</h1>
+        <form id="form" action="sumbit">
+            <label for="text" style="font-size: 2.3vh;margin-left: -50px;">Masofa</label>
+            <input type="text" id="masofa">
+            <button id="btn">Hisobla</button>
+        </form>
+        <div class="big-card">
+            <div id="piyoda"><img src="/image/people (1).png" alt="?😂">
+            <h3>piyoda</h3>
+        <p id="piyoda-result">....</p>
+        <p id="piyoda-time">....</p></div>
+            <div id="velo"><img src="/image/bike.png" alt="?😂">
+             <h3>velosiped</h3>
+        <p id="velo-result">....</p>
+        <p id="velo-time">....</p></div>
+            <div id="mashina"><img src="/image/car.png" alt="?😂">
+             <h3>mashina</h3>
+        <p id="mashina-result">....</p>
+        <p id="mashina-time">....</p></div>
+            <div id="samolyot"><img src="/image/plane.png" alt="?😂">
+             <h3>samolyot</h3>
+        <p id="samolyot-result">....</p>
+        <p id="samolyot-time">....</p></div>
+        </div>
+    </div>
+    <script>
+        let piyodaResult = document.getElementById("piyoda-result");
+        let piyodaTime = document.getElementById("piyoda-time");
+        let veloResult = document.getElementById("velo-result");
+        let veloTime = document.getElementById("velo-time");
+        let mashinaResult = document.getElementById("mashina-result");
+        let mashinaTime = document.getElementById("mashina-time");
+        let samolyotResult = document.getElementById("samolyot-result");
+        let samolyotTime = document.getElementById("samolyot-time");
+
+        let enterNumber = document.getElementById("masofa");
+        let hisobla = document.getElementById("btn");
+
+        form.addEventListener("submit", function(event){
+            event.preventDefault();
+            let piyoda = Math.round(((((enterNumber.value) / 8) - (Math.floor((enterNumber.value) / 8))).toFixed(2)) * 60)
+        piyodaResult.textContent = Math.floor((enterNumber.value) / 8)
+        piyodaTime.textContent = piyoda;
+            let velo = Math.round((((enterNumber.value))) / 15)
+        veloResult.textContent = Math.floor((enterNumber.value) / 15)
+        veloTime.textContent = velo;
+           let mashina = Math.round((((enterNumber.value))) / 90)
+        mashinaResult.textContent = Math.floor((enterNumber.value) / 90)
+        mashinaTime.textContent = mashina;
+           let samolyot = Math.round((((enterNumber.value))) / 300)
+        samolyotResult.textContent = Math.floor((enterNumber.value) / 300)
+        samolyotTime.textContent = samolyot;
+        });
+    </script>
+</body>
+</html>
